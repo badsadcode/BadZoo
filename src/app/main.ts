@@ -249,7 +249,7 @@ const SECTIONS: { title: string; open?: boolean; ctls: Ctl[] }[] = [
   { title: 'Eyes', ctls: [L('eyes.size', 'Size'), A('eyes.angle', 'Facing', 0, 90), C('eyes.color', 'Iris'), S('eyes.style', 'Style', ['ball', 'socket', 'painted']), N('eyes.lids', 'Lids (calm)', 0, 1), S('eyes.pupil', 'Pupil', ['round', 'slit', 'bar']), B('eyes.glow', 'Glow')] },
   { title: 'Ears', ctls: [L('ears.length', 'Length'), L('ears.width', 'Width'), N('ears.tip', 'Pointy', 0, 1), A('ears.spread', 'Spread', -20, 100), A('ears.tilt', 'Tilt back', -40, 60), N('ears.droop', 'Floppy', 0, 1), N('ears.side', 'On the side', 0, 1), N('ears.fold', 'Tip fold', 0, 1)] },
   { title: 'Tail', ctls: [L('tail.length', 'Length'), L('tail.thickness', 'Thickness'), N('tail.brush', 'Fluff', 0.6, 3), A('tail.lift', 'Lift', -90, 90), A('tail.curl', 'Curl', -180, 360), N('tail.tuft', 'Tuft', 0, 2), N('tail.spikes', 'Tail spikes', 0, 1)] },
-  { title: 'Horns', ctls: [S('horns.kind', 'Kind', ['none', 'cow', 'ram', 'goat', 'antlers', 'unicorn', 'rhino', 'dragon']), L('horns.length', 'Length'), L('horns.thickness', 'Thickness')] },
+  { title: 'Horns', ctls: [S('horns.kind', 'Kind', ['none', 'cow', 'ram', 'goat', 'antlers', 'palmate', 'spike', 'lyre', 'spiral', 'boss', 'unicorn', 'rhino', 'dragon']), L('horns.length', 'Length'), L('horns.thickness', 'Thickness')] },
   { title: 'Wings', ctls: [S('wings.kind', 'Kind', ['none', 'membrane', 'feathered']), L('wings.span', 'Span', (r) => r.body.length * 1.6), N('wings.chord', 'Depth', 0.3, 1), B('wings.walk', 'Wings are front legs (wyvern)')] },
   {
     title: 'Coat',
@@ -393,7 +393,7 @@ function initUI() {
 
 let cat: Category = categoryOf(state.own.species);
 function renderSpecies() {
-  const tabs: [Category, string][] = [['real', '🌍 Real'], ['breeds', '🐾 Breeds'], ['birds', '🐦 Birds'], ['sea', '🐟 Sea'], ['abyss', '🦑 Abyss'], ['fantasy', '🐉 Fantasy'], ['mount', '🏇 Mounts']];
+  const tabs: [Category, string][] = [['real', '🏡 Farm & World'], ['africa', '🌍 Africa'], ['north', '❄️ Siberia'], ['europe', '🌲 Poland & Europe'], ['deer', '🦌 Deer'], ['breeds', '🐾 Breeds'], ['birds', '🐦 Birds'], ['sea', '🐟 Sea'], ['abyss', '🦑 Abyss'], ['fantasy', '🐉 Fantasy'], ['mount', '🏇 Mounts']];
   $('cats').innerHTML = tabs.map(([k, l]) => `<button data-c="${k}" class="${k === cat ? 'on' : ''}">${l}</button>`).join('');
   $('cats').querySelectorAll<HTMLButtonElement>('button').forEach((b) => (b.onclick = () => {
     cat = b.dataset.c as Category;

@@ -4,11 +4,12 @@
  */
 import { Rng } from './rng';
 import { AnimalRecipe, BASE, mergeRecipe } from './recipe';
+import { MOVED, WORLD_SPECIES } from './species-world';
 
 type Patch = Parameters<typeof mergeRecipe>[1];
 
-export type Category = 'real' | 'breeds' | 'birds' | 'sea' | 'abyss' | 'fantasy' | 'mount';
-interface SpeciesDef {
+export type Category = 'real' | 'africa' | 'north' | 'europe' | 'deer' | 'breeds' | 'birds' | 'sea' | 'abyss' | 'fantasy' | 'mount';
+export interface SpeciesDef {
   label: string;
   emoji: string;
   patch: Patch;
@@ -149,7 +150,7 @@ export const SPECIES: Record<string, SpeciesDef> = {
     },
   },
   deer: {
-    label: 'Deer', emoji: '🦌',
+    label: 'Red deer', emoji: '🦌',
     patch: {
       name: 'Hart',
       body: { length: 0.72, chestDepth: 0.38, chestWidth: 0.15, rumpWidth: 0.15, waist: 0.8 },
@@ -1246,6 +1247,10 @@ export const SPECIES: Record<string, SpeciesDef> = {
 
 };
 
+// the regional wings (Africa, Siberia, Poland & Europe, deer) live in their own file
+Object.assign(SPECIES, WORLD_SPECIES);
+for (const [k, c] of Object.entries(MOVED)) if (SPECIES[k]) SPECIES[k].category = c;
+
 export function presetRecipe(species: string, seed = 1): AnimalRecipe {
   const sp = SPECIES[species] ?? SPECIES.dog;
   const chain: SpeciesDef[] = [sp];
@@ -1358,6 +1363,8 @@ export function lineage(key: string): string[] {
 const FEMALE_SIZE: Record<string, number> = {
   lion: 0.82, tiger: 0.85, elephant: 0.82, mammoth: 0.84, bison: 0.85, moose: 0.88, deer: 0.88, boar: 0.88, gorilla: 0.8,
   horse: 0.96, dog: 0.94, wolf: 0.92, cat: 0.92, bear: 0.85, cow: 0.94, goat: 0.9, sheep: 0.92, dragon: 0.93,
+  reindeer: 0.8, muskox: 0.8, buffalo: 0.85, wildebeest: 0.9, kudu: 0.75, impala: 0.85, saiga: 0.85, polarbear: 0.6, hyena: 1.08,
+  cheetah: 0.9, leopard: 0.75, ibex: 0.7, yak: 0.7, aurochs: 0.85, zubr: 0.8, warthog: 0.8,
 };
 
 /**
@@ -1384,8 +1391,10 @@ export function applySex(rc: AnimalRecipe): AnimalRecipe {
   r.eyes.size *= 1.04;
   if (r.neck.mane === 'crest') r.neck.maneSize *= 0.85;
   if (is('lion') && r.neck.mane === 'ruff') r.neck.mane = 'none';
-  if ((is('deer') || is('moose')) && r.horns.kind === 'antlers') r.horns.kind = 'none';
-  if (r.horns.kind !== 'none' && r.horns.kind !== 'antlers' && r.horns.kind !== 'unicorn') {
+  // deer does are bare-headed, except reindeer: both sexes grow antlers
+  if (is('reindeer')) r.horns.length *= 0.6;
+  else if (is('deer') || is('moose')) r.horns.kind = 'none';
+  if (r.horns.kind !== 'none' && r.horns.kind !== 'antlers' && r.horns.kind !== 'palmate' && r.horns.kind !== 'unicorn' && !is('reindeer')) {
     r.horns.length *= 0.6;
     r.horns.thickness *= 0.75;
   }

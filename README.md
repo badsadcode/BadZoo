@@ -24,11 +24,15 @@ quadruped skeleton and procedural gaits, all from a seed-reproducible recipe.
 
 | | |
 |---|---|
-| Real animals (28) | Dog, Wolf, Fox, Cat, Lion, Tiger, Leopard, Horse, Zebra, Donkey, Cow, Bison, Pig, Boar, Sheep, Goat, Llama, Camel, Deer, Moose, Giraffe, Elephant, Rhino, Hippo, Bear, Panda, Crocodile, Monitor lizard |
+| Farm & World | Dog, Cat, Horse, Donkey, Cow, Bison, Pig, Sheep, Goat, Llama, Camel, Panda, Monitor lizard |
+| 🌍 Africa (23) | Lion, Leopard, Cheetah, Hyena, African wild dog, Jackal, Zebra, Giraffe, Okapi, Elephant, Rhino, Hippo, Cape buffalo, Wildebeest, Warthog, Impala, Gazelle, Oryx, Kudu, Aardvark, Meerkat, Honey badger, Crocodile |
+| ❄️ Siberia & tundra (19) | Amur tiger, Tiger, Snow leopard, Polar bear, Arctic fox, Wolverine, Sable, Reindeer, Musk deer, Musk ox, Saiga, Siberian ibex, Yak, Przewalski's horse, Bactrian camel, Woolly rhino, Mammoth, Snowy owl |
+| 🌲 Poland & Europe (19) | Wolf, Fox, Brown bear, Wild boar, Żubr (European bison), Aurochs, Konik polski, Beaver, Badger, Hedgehog, Hare, Red squirrel, Lynx, Otter, Pine marten, Wildcat, White stork, White-tailed eagle |
+| 🦌 Deer (10) | Red deer, Moose, Roe deer, Fallow deer, Sika, White-tailed deer, Elk (wapiti), Chital, Muntjac, Water deer (the vampire one) |
 | Fantasy (10) | Dragon, Drake, Griffin, Pegasus, Unicorn, Hellhound, Dire Wolf, Owlbear, Kirin, Salamander |
 | Mounts (8) | Riding Horse, Warhorse, Caravan Camel, War Elephant, Griffin Rider, Dragon Rider, War Boar, Wolf Rider (any animal can wear tack) |
 | Hybrids | Cross-breed any two species with a slider (numbers and colours blend, horns grow in) |
-| Anatomy | Legs: digitigrade / unguligrade / plantigrade / **sprawling**; feet: paw / hoof / cloven. Nose: pad / snout / broad / **beak**. **Trunk**, **tusks**, horns (cow, ram, goat, antlers, unicorn, **rhino**, **dragon**), 1–2 humps, **dorsal spines**, manes, floppy-to-pointy ears, tails with brush, curl and tuft |
+| Anatomy | Legs: digitigrade / unguligrade / plantigrade / **sprawling**; feet: paw / hoof / cloven. Nose: pad / snout / broad / **beak**. **Trunk**, **tusks**, horns (cow, ram, goat, antlers, **palmate**, **spike**, **lyre**, **spiral**, **boss**, unicorn, **rhino**, **dragon**), 1–2 humps, **dorsal spines**, manes, floppy-to-pointy ears, tails with brush, curl and tuft |
 | Wings | **Membrane** (scalloped bat/dragon wings with finger bones) or **feathered** (layered feather cards), with their own bones and a Fly clip |
 | Tack | Blanket, saddle with girth and stirrups, bridle with reins draped over the crest, **leather or plate barding** (crinet, peytral, crupper, chanfron). Every piece is a shell of the animal's own sculpt, so it fits anything |
 | Coat | Countershading, solid / spots / rosettes / stripes / tabby / patches / saddle / colour points / **scales** / **split**, socks, blaze, eye patches, ear and tail tips, wool, glowing eyes |
@@ -61,7 +65,7 @@ The viewer **renders the exported GLB**, the same file your engine gets.
 
 ```bash
 npm run dev                              # the app
-npm test                                 # 281 tests: manifold meshing + remeshing, UVs in range, feet on floor, weights, NaN-free clips, features present, validator-clean GLB for all 46 presets
+npm test                                 # 929 tests: manifold meshing + remeshing, UVs in range, feet on floor, weights, NaN-free clips, features present, validator-clean GLB for all 154 presets
 npm run cli -- export horse 3 out/       # one animal → GLB + recipe
 npm run cli -- samples out/samples       # every species
 ```

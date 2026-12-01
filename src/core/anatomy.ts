@@ -918,6 +918,50 @@ export function buildAnatomy(rc: AnimalRecipe, h: number): Anatomy {
         hornChain(s0, norm(add(add(scale(uh, 0.35), scale(f, -1)), scale(side, 0.28))), n, HL / n, HT, HT * 0.12, (d) => norm(rotX(d, -5 * DEG)));
         const s2 = sub(surfaceAlong(C, norm(add(add(side, scale(f, -0.6)), scale(uh, -0.1)))), scale(side, HT * 0.4));
         hornChain(s2, norm(add(add(side, scale(f, -1)), scale(uh, -0.1))), 4, (HL * 0.45) / 4, HT * 0.65, HT * 0.12, (d) => norm(rotAxis(d, side, sx * 5 * DEG)));
+      } else if (Hn.kind === 'spike') {
+        // straight daggers swept back along the line of the face (oryx, gemsbok, roe buck, muntjac)
+        const n = 5;
+        hornChain(s0, norm(add(add(uh, scale(f, -0.75)), scale(side, 0.12))), n, HL / n, HT, HT * 0.15, (d) => norm(rotAxis(d, side, sx * 3 * DEG)));
+      } else if (Hn.kind === 'lyre') {
+        // up, out, then hooking forward and in at the tips (impala, gazelle, kob)
+        const n = 8;
+        hornChain(s0, norm(add(add(uh, scale(f, -0.45)), scale(side, 0.3))), n, HL / n, HT, HT * 0.15, (d, i) =>
+          norm(i < 3 ? rotAxis(d, side, sx * 6 * DEG) : add(rotAxis(d, side, -sx * 14 * DEG), scale(side, i < 5 ? 0.04 : -0.12))));
+      } else if (Hn.kind === 'spiral') {
+        // long open corkscrews (kudu, markhor, eland): the heading spins around a backswept axis
+        const n = 14;
+        const axis = norm(add(add(uh, scale(f, -0.55)), scale(side, 0.35)));
+        const perp0 = norm(cross(axis, side));
+        hornChain(s0, norm(add(axis, scale(side, 0.6))), n, HL / n, HT, HT * 0.15, (_d, i) => {
+          const a = (i + 1) * sx * 70 * DEG;
+          const ring = add(scale(side, Math.cos(a) * sx), scale(perp0, Math.sin(a)));
+          return norm(add(axis, scale(ring, 0.85)));
+        });
+      } else if (Hn.kind === 'boss') {
+        // a heavy shield across the forehead, horns sweeping down then up and out (cape buffalo, musk ox)
+        const top = sub(surfaceAlong(C, norm(add(uh, scale(f, -0.15)))), scale(uh, HT * 0.4));
+        if (sx === 1) ell('horn', add(top, scale(uh, HT * 0.15)), f, uh, [HT * 2.6, HT * 0.9, HT * 1.6], HT * 0.4, head);
+        const n = 7;
+        hornChain(add(top, scale(side, HT * 1.6)), norm(add(add(side, scale(uh, -0.35)), scale(f, -0.1))), n, HL / n, HT * 1.1, HT * 0.15, (d, i) =>
+          norm(rotAxis(d, f, sx * (i < 2 ? 8 : 24) * DEG)));
+      } else if (Hn.kind === 'palmate') {
+        // flattened palms with a fringe of points (fallow deer; moose-like at size)
+        const n = 4;
+        const beam = hornChain(s0, norm(add(add(uh, scale(f, -0.3)), scale(side, 0.75))), n, (HL * 0.45) / n, HT, HT * 0.7, (d) => norm(rotAxis(d, side, sx * 8 * DEG)));
+        const tip = beam[n];
+        const pd = norm(add(add(uh, scale(side, 0.5)), scale(f, -0.55)));
+        const pc = add(tip, scale(pd, HL * 0.22));
+        // the palm: a long flat blade sweeping up and back, its face turned outward
+        const pw = norm(cross(pd, side));
+        ell('horn', pc, pd, pw, [HT * 0.4, HL * 0.11, HL * 0.26], HT * 0.4, head);
+        const tines = 4;
+        for (let i = 0; i < tines; i++) {
+          // points along the blade's back edge
+          const root = add(add(pc, scale(pd, HL * (0.18 - i * 0.12))), scale(pw, -HL * 0.08));
+          hornChain(root, norm(add(scale(pw, -1), scale(pd, 0.6))), 2, (HL * 0.1) / 2, HT * 0.4, HT * 0.12, (d) => d);
+        }
+        // brow tine
+        hornChain(beam[1], norm(add(f, scale(uh, 0.5))), 3, (HL * 0.18) / 3, HT * 0.6, HT * 0.2, (d) => norm(rotAxis(d, side, -sx * 10 * DEG)));
       } else if (Hn.kind === 'antlers') {
         const n = 6;
         const beam = hornChain(s0, norm(add(add(uh, scale(f, -0.35)), scale(side, 0.55))), n, HL / n, HT, HT * 0.35, (d) => norm(rotAxis(d, side, sx * 9 * DEG)));
