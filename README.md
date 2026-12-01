@@ -73,6 +73,7 @@ npm run dev                              # the app
 npm test                                 # 1313 tests: manifold meshing + remeshing, UVs in range, feet on floor, weights, NaN-free clips, features present, validator-clean GLB for all 218 presets
 npm run cli -- export horse 3 out/       # one animal → GLB + recipe
 npm run cli -- samples out/samples       # every species
+npx tsx tools/audit.ts [species…] [-v]    # which noses, ears, horns, beaks are buried or too small for the mesh
 ```
 
 ## Status (honest version)

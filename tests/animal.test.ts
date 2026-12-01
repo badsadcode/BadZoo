@@ -59,6 +59,14 @@ describe.each(Object.keys(SPECIES))('%s', (sp) => {
     expect(an.stats.height).toBeGreaterThan(0.03);
   });
 
+  it('keeps its small features readable (noses, ears, horns, fangs stick out of the sculpt)', () => {
+    for (const r of an.stats.readability) {
+      // anything the readability pass touched now clears the bar, or hit its growth limit
+      if (!r.capped) expect(r.after).toBeGreaterThanOrEqual(r.need * 0.95);
+      expect(r.after).toBeGreaterThanOrEqual(r.before);
+    }
+  });
+
   it('has sane skin weights', () => {
     const nb = an.anatomy.bones.length;
     for (let v = 0; v < an.body.weights.length / 4; v++) {

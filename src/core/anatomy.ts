@@ -1239,6 +1239,10 @@ export function scaleAnatomy(a: Anatomy, s: number) {
   for (const p of a.prims) {
     p.k *= s;
     if (p.fluff) p.fluff *= s;
+    // the slicing plane of flat-fronted muzzles is a distance too: unscaled, it slid off the
+    // muzzle of every resized animal (pug, frenchie, critters…) and left a round snout that
+    // swallowed the nose
+    if (p.cut) p.cut = { n: p.cut.n, o: p.cut.o * s, k: p.cut.k * s };
     if (p.kind === 'cone') {
       p.a = S(p.a);
       p.b = S(p.b);

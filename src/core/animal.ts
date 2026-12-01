@@ -18,6 +18,7 @@ import { buildTack } from './tack';
 import { buildWings, Sheet } from './wings';
 import { bakeTexture, Texture } from './texture';
 import { unwrap, Unwrap } from './uv';
+import { ensureReadable, ReadabilityReport } from './features';
 
 export interface MeshOut {
   positions: Float32Array;
@@ -45,7 +46,7 @@ export interface Animal {
   metal: MeshOut | null;
   tackPieces: string[];
   clips: Clip[];
-  stats: { stages: Record<string, number>; tris: number; bodyTris: number; verts: number; sculptTris: number; shapes: number; ms: number; height: number; length: number };
+  stats: { stages: Record<string, number>; readability: ReadabilityReport[]; tris: number; bodyTris: number; verts: number; sculptTris: number; shapes: number; ms: number; height: number; length: number };
 }
 
 /** extra decimation budget for the parts people look at */
@@ -114,6 +115,22 @@ function gridSampleSafe(g: Grid, p: V3) {
 const v3 = (a: ArrayLike<number>, i: number): V3 => [a[i * 3], a[i * 3 + 1], a[i * 3 + 2]];
 
 /** the sculpt's longest extent, for picking the grid spacing */
+/** the typical triangle edge the final mesh will have: surface area of a coarse sculpt / budget */
+function estimateEdge(a: Anatomy, tris: number): number {
+  const prims = a.prims.filter((p) => p.region !== 'wing');
+  const g = sampleGrid(prims, extent(a) / 40);
+  const m = surfaceNets(g);
+  let area = 0;
+  for (let t = 0; t < m.tri.length; t += 3) {
+    const [i, j, k] = [m.tri[t] * 3, m.tri[t + 1] * 3, m.tri[t + 2] * 3];
+    const u: V3 = [m.pos[j] - m.pos[i], m.pos[j + 1] - m.pos[i + 1], m.pos[j + 2] - m.pos[i + 2]];
+    const v: V3 = [m.pos[k] - m.pos[i], m.pos[k + 1] - m.pos[i + 1], m.pos[k + 2] - m.pos[i + 2]];
+    const c = cross(u, v);
+    area += Math.hypot(c[0], c[1], c[2]) / 2;
+  }
+  return Math.sqrt((4 * area) / (Math.sqrt(3) * tris));
+}
+
 function extent(a: Anatomy): number {
   let mn = [Infinity, Infinity, Infinity];
   let mx = [-Infinity, -Infinity, -Infinity];
@@ -145,6 +162,8 @@ export function generateAnimal(recipe: AnimalRecipe, opts: { clips?: boolean } =
   let anat = buildAnatomy(rc, hU);
   hU = extent(anat) / res;
   anat = buildAnatomy(rc, hU);
+  // small features (noses, ears, fangs) must stick out far enough to survive the triangle budget
+  const readability = ensureReadable(anat.prims, estimateEdge(anat, Math.max(300, rc.mesh.tris)), rc.head.trunk > 0 ? ['nose'] : []);
   scaleAnatomy(anat, rc.scale);
   const h = hU * rc.scale;
   const prims = anat.prims;
@@ -277,7 +296,7 @@ export function generateAnimal(recipe: AnimalRecipe, opts: { clips?: boolean } =
     metal: tackOut.metal,
     tackPieces: tackOut.pieces,
     clips,
-    stats: { stages, bodyTris: nT, tris: body.indices.length / 3 + eyes.indices.length / 3 + (wings ? wings.indices.length / 3 : 0) + ((tackOut.tack?.indices.length ?? 0) + (tackOut.metal?.indices.length ?? 0)) / 3, verts: body.positions.length / 3, sculptTris, shapes: prims.length, ms: performance.now() - t0, height, length: zmax - zmin },
+    stats: { stages, readability, bodyTris: nT, tris: body.indices.length / 3 + eyes.indices.length / 3 + (wings ? wings.indices.length / 3 : 0) + ((tackOut.tack?.indices.length ?? 0) + (tackOut.metal?.indices.length ?? 0)) / 3, verts: body.positions.length / 3, sculptTris, shapes: prims.length, ms: performance.now() - t0, height, length: zmax - zmin },
   };
 }
 
