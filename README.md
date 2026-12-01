@@ -24,11 +24,16 @@ quadruped skeleton and procedural gaits, all from a seed-reproducible recipe.
 
 | | |
 |---|---|
-| Farm & World | Dog, Cat, Horse, Donkey, Cow, Bison, Pig, Sheep, Goat, Llama, Camel, Panda, Monitor lizard |
+| Farm & World | Dog, Cat, Horse, Donkey, Cow, Pig, Sheep, Goat, Camel |
 | 🌍 Africa (23) | Lion, Leopard, Cheetah, Hyena, African wild dog, Jackal, Zebra, Giraffe, Okapi, Elephant, Rhino, Hippo, Cape buffalo, Wildebeest, Warthog, Impala, Gazelle, Oryx, Kudu, Aardvark, Meerkat, Honey badger, Crocodile |
-| ❄️ Siberia & tundra (19) | Amur tiger, Tiger, Snow leopard, Polar bear, Arctic fox, Wolverine, Sable, Reindeer, Musk deer, Musk ox, Saiga, Siberian ibex, Yak, Przewalski's horse, Bactrian camel, Woolly rhino, Mammoth, Snowy owl |
+| ❄️ Siberia & tundra (18) | Amur tiger, Snow leopard, Polar bear, Arctic fox, Wolverine, Sable, Reindeer, Musk deer, Musk ox, Saiga, Siberian ibex, Yak, Przewalski's horse, Bactrian camel, Woolly rhino, Mammoth, Snowy owl |
 | 🌲 Poland & Europe (19) | Wolf, Fox, Brown bear, Wild boar, Żubr (European bison), Aurochs, Konik polski, Beaver, Badger, Hedgehog, Hare, Red squirrel, Lynx, Otter, Pine marten, Wildcat, White stork, White-tailed eagle |
 | 🦌 Deer (10) | Red deer, Moose, Roe deer, Fallow deer, Sika, White-tailed deer, Elk (wapiti), Chital, Muntjac, Water deer (the vampire one) |
+| 🌎 Americas (20) | Jaguar, Cougar, Black bear, Grizzly, Bison, Raccoon, Skunk, Coyote, Bighorn sheep, Pronghorn, Opossum, Armadillo, Giant anteater, Sloth, Capybara, Tapir, Llama, Alpaca, Alligator, Andean condor |
+| 🏯 Asia (15) | Bengal tiger, Giant panda, Red panda, Asian elephant, Indian rhino, Water buffalo, Gaur, Zebu, Markhor, Sun bear, Malayan tapir, Pangolin, Tarsier, Komodo monitor |
+| 🦘 Australia (12) | Kangaroo, Wallaby, Quokka, Koala, Wombat, Platypus, Echidna, Tasmanian devil, Dingo, Emu, Cassowary |
+| 🦍 Primates (12) | Gorilla, Chimpanzee, Orangutan, Snow monkey, Baboon, Mandrill, Capuchin, Spider monkey, Howler monkey, Ring-tailed lemur, Proboscis monkey (plus Yeti and Bigfoot in Fantasy) |
+| 🐀 Critters (11) | Rat, Mouse, Hamster, Guinea pig, Lop rabbit, Chinchilla, Ferret, Porcupine, Naked mole-rat, Mole, Chipmunk |
 | Fantasy (10) | Dragon, Drake, Griffin, Pegasus, Unicorn, Hellhound, Dire Wolf, Owlbear, Kirin, Salamander |
 | Mounts (8) | Riding Horse, Warhorse, Caravan Camel, War Elephant, Griffin Rider, Dragon Rider, War Boar, Wolf Rider (any animal can wear tack) |
 | Hybrids | Cross-breed any two species with a slider (numbers and colours blend, horns grow in) |
@@ -65,7 +70,7 @@ The viewer **renders the exported GLB**, the same file your engine gets.
 
 ```bash
 npm run dev                              # the app
-npm test                                 # 929 tests: manifold meshing + remeshing, UVs in range, feet on floor, weights, NaN-free clips, features present, validator-clean GLB for all 154 presets
+npm test                                 # 1313 tests: manifold meshing + remeshing, UVs in range, feet on floor, weights, NaN-free clips, features present, validator-clean GLB for all 218 presets
 npm run cli -- export horse 3 out/       # one animal → GLB + recipe
 npm run cli -- samples out/samples       # every species
 ```

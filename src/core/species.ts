@@ -5,10 +5,11 @@
 import { Rng } from './rng';
 import { AnimalRecipe, BASE, mergeRecipe } from './recipe';
 import { MOVED, WORLD_SPECIES } from './species-world';
+import { ZOO_MOVED, ZOO_SPECIES } from './species-zoo';
 
 type Patch = Parameters<typeof mergeRecipe>[1];
 
-export type Category = 'real' | 'africa' | 'north' | 'europe' | 'deer' | 'breeds' | 'birds' | 'sea' | 'abyss' | 'fantasy' | 'mount';
+export type Category = 'real' | 'africa' | 'north' | 'europe' | 'deer' | 'americas' | 'asia' | 'australia' | 'primates' | 'critters' | 'breeds' | 'birds' | 'sea' | 'abyss' | 'fantasy' | 'mount';
 export interface SpeciesDef {
   label: string;
   emoji: string;
@@ -181,7 +182,7 @@ export const SPECIES: Record<string, SpeciesDef> = {
   },
   // ───────────────────────────────────────────── more real animals ──
   tiger: {
-    label: 'Tiger', emoji: '🐅',
+    label: 'Bengal tiger', emoji: '🐅',
     patch: {
       name: 'Raja',
       body: { length: 0.95, chestDepth: 0.48, chestWidth: 0.21, rumpWidth: 0.19, waist: 0.76, shoulders: 1.2 },
@@ -1248,8 +1249,8 @@ export const SPECIES: Record<string, SpeciesDef> = {
 };
 
 // the regional wings (Africa, Siberia, Poland & Europe, deer) live in their own file
-Object.assign(SPECIES, WORLD_SPECIES);
-for (const [k, c] of Object.entries(MOVED)) if (SPECIES[k]) SPECIES[k].category = c;
+Object.assign(SPECIES, WORLD_SPECIES, ZOO_SPECIES);
+for (const [k, c] of Object.entries({ ...MOVED, ...ZOO_MOVED })) if (SPECIES[k]) SPECIES[k].category = c;
 
 export function presetRecipe(species: string, seed = 1): AnimalRecipe {
   const sp = SPECIES[species] ?? SPECIES.dog;
